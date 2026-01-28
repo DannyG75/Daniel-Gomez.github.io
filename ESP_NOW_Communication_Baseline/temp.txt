@@ -1,0 +1,26 @@
+#include <Arduino.h> 
+#include <Wire.h> 
+#include <AHT10.h> 
+AHT10 myAHT10(AHT10_ADDRESS_0X38); // 0x38 is default address 
+void setup() { 
+Serial.begin(115200); 
+Wire.begin(21, 22);  // SDA, SCL pins (change if using others) 
+Serial.println("Initializing AHT10..."); 
+if (myAHT10.begin() == false) { 
+Serial.println("AHT10 not detected. Check wiring or I2C address!"); 
+while (1); 
+} 
+Serial.println("AHT10 ready!"); 
+} 
+void loop() { 
+
+float temp = myAHT10.readTemperature(); 
+
+float hum  = myAHT10.readHumidity(); 
+Serial.print("Temperature: "); 
+Serial.print(temp); 
+Serial.print(" °C  |  Humidity: "); 
+Serial.print(hum); 
+Serial.println(" %"); 
+delay(2000); 
+}
